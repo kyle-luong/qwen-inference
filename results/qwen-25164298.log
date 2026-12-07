@@ -1,0 +1,169 @@
++ which nvcc c++ uv
++ alias
++ eval declare -f
+++ declare -f
++ /usr/bin/which --tty-only --read-alias --read-functions --show-tilde --show-dot nvcc c++ uv
+/apps/software/standard/core/cuda/12.8.0/bin/nvcc
+/apps/software/standard/core/gcc/11.4.0/bin/c++
+/home/auj7tx/.local/bin/uv
++ cmake --fresh -S . -B build-debug -DCMAKE_BUILD_TYPE=Debug
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /apps/software/standard/core/gcc/11.4.0/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- The CUDA compiler identification is NVIDIA 12.8.61
+-- Detecting CUDA compiler ABI info
+-- Detecting CUDA compiler ABI info - done
+-- Check for working CUDA compiler: /apps/software/standard/core/cuda/12.8.0/bin/nvcc - skipped
+-- Detecting CUDA compile features
+-- Detecting CUDA compile features - done
+-- Found CUDAToolkit: /apps/software/standard/core/cuda/12.8.0/include (found version "12.8.61") 
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Failed
+-- Looking for pthread_create in pthreads
+-- Looking for pthread_create in pthreads - not found
+-- Looking for pthread_create in pthread
+-- Looking for pthread_create in pthread - found
+-- Found Threads: TRUE  
+-- Configuring done (16.1s)
+-- Generating done (0.2s)
+-- Build files have been written to: /scratch/auj7tx/qwen-inference/build-debug
++ cmake --build build-debug --parallel 4
+[  9%] Building CXX object CMakeFiles/test_weights.dir/src/weights.cpp.o
+[ 27%] Building CUDA object CMakeFiles/engine.dir/src/kernels.cu.o
+[ 27%] Building CXX object CMakeFiles/test_weights.dir/tests/weights.cpp.o
+[ 36%] Building CXX object CMakeFiles/engine.dir/src/weights.cpp.o
+[ 45%] Building CUDA object CMakeFiles/engine.dir/src/model.cu.o
+[ 54%] Linking CXX executable test_weights
+[ 54%] Built target test_weights
+[ 63%] Linking CXX static library libengine.a
+[ 63%] Built target engine
+[ 81%] Building CUDA object CMakeFiles/test_verify.dir/tests/verify.cu.o
+[ 81%] Building CXX object CMakeFiles/qwen.dir/src/main.cpp.o
+[ 90%] Linking CXX executable qwen
+[ 90%] Built target qwen
+[100%] Linking CXX executable test_verify
+[100%] Built target test_verify
++ ctest --test-dir build-debug --output-on-failure
+Internal ctest changing into directory: /scratch/auj7tx/qwen-inference/build-debug
+Test project /scratch/auj7tx/qwen-inference/build-debug
+    Start 1: loader
+1/4 Test #1: loader ...........................   Passed    0.05 sec
+    Start 2: primitives
+2/4 Test #2: primitives .......................   Passed    3.72 sec
+    Start 3: forward
+3/4 Test #3: forward ..........................   Passed   18.07 sec
+    Start 4: decode
+4/4 Test #4: decode ...........................   Passed   37.89 sec
+
+100% tests passed, 0 tests failed out of 4
+
+Total Test time (real) =  59.74 sec
++ compute-sanitizer --tool memcheck --error-exitcode 1 build-debug/test_verify primitives
+========= COMPUTE-SANITIZER
+ok   multiply
+ok   embed
+ok   rmsnorm.tiny
+ok   add_bias.tiny
+ok   add.tiny
+ok   swiglu.tiny
+ok   rmsnorm.full
+ok   add_bias.full
+ok   add.full
+ok   swiglu.full
+ok   rope.offset
+ok   store_kv.offset
+ok   rope.last
+ok   store_kv.last
+ok   attention.offset
+ok   attention.full
+ok   attention.decode
+ok   attention.large
+ok   attention causality
+ok   argmax.tiny
+ok   argmax.full
+========= ERROR SUMMARY: 0 errors
++ cmake --fresh -S . -B build -DCMAKE_BUILD_TYPE=Release
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /apps/software/standard/core/gcc/11.4.0/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- The CUDA compiler identification is NVIDIA 12.8.61
+-- Detecting CUDA compiler ABI info
+-- Detecting CUDA compiler ABI info - done
+-- Check for working CUDA compiler: /apps/software/standard/core/cuda/12.8.0/bin/nvcc - skipped
+-- Detecting CUDA compile features
+-- Detecting CUDA compile features - done
+-- Found CUDAToolkit: /apps/software/standard/core/cuda/12.8.0/include (found version "12.8.61") 
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Failed
+-- Looking for pthread_create in pthreads
+-- Looking for pthread_create in pthreads - not found
+-- Looking for pthread_create in pthread
+-- Looking for pthread_create in pthread - found
+-- Found Threads: TRUE  
+-- Configuring done (12.2s)
+-- Generating done (0.1s)
+-- Build files have been written to: /scratch/auj7tx/qwen-inference/build
++ cmake --build build --parallel 4
+[  9%] Building CXX object CMakeFiles/engine.dir/src/weights.cpp.o
+[ 18%] Building CUDA object CMakeFiles/engine.dir/src/kernels.cu.o
+[ 27%] Building CUDA object CMakeFiles/engine.dir/src/model.cu.o
+[ 36%] Building CXX object CMakeFiles/test_weights.dir/tests/weights.cpp.o
+[ 45%] Building CXX object CMakeFiles/test_weights.dir/src/weights.cpp.o
+[ 54%] Linking CXX executable test_weights
+[ 54%] Built target test_weights
+[ 63%] Linking CXX static library libengine.a
+[ 63%] Built target engine
+[ 72%] Building CXX object CMakeFiles/qwen.dir/src/main.cpp.o
+[ 81%] Building CUDA object CMakeFiles/test_verify.dir/tests/verify.cu.o
+[ 90%] Linking CXX executable qwen
+[ 90%] Built target qwen
+[100%] Linking CXX executable test_verify
+[100%] Built target test_verify
++ uv run python tools/run.py 'The capital of France is'
+ Paris. It is the largest city in Europe and the second largest in the world. It is also the capital of France, the second largest country in Europe,
++ uv run python tools/run.py --bench
+[ 27%] Built target test_weights
+[ 63%] Built target engine
+[ 90%] Built target qwen
+[100%] Built target test_verify
+Internal ctest changing into directory: /scratch/auj7tx/qwen-inference/build
+Test project /scratch/auj7tx/qwen-inference/build
+    Start 1: loader
+1/4 Test #1: loader ...........................   Passed    0.01 sec
+    Start 2: primitives
+2/4 Test #2: primitives .......................   Passed    1.22 sec
+    Start 3: forward
+3/4 Test #3: forward ..........................   Passed    2.09 sec
+    Start 4: decode
+4/4 Test #4: decode ...........................   Passed   11.02 sec
+
+100% tests passed, 0 tests failed out of 4
+
+Total Test time (real) =  14.35 sec
+
+stream 0, 32 tokens
+stream 0, 128 tokens
+stream 0, 512 tokens
+stream 0, 1024 tokens
+stream 1, 32 tokens
+stream 1, 128 tokens
+stream 1, 512 tokens
+stream 1, 1024 tokens
+stream 2, 32 tokens
+stream 2, 128 tokens
+stream 2, 512 tokens
+stream 2, 1024 tokens
+32 tokens: 30/30 pairs matched, uncached/cached decode time 2.13 (IQR 2.12 to 2.13), total 117.8 ms cached and 242.8 ms uncached
+128 tokens: 30/30 pairs matched, uncached/cached decode time 3.61 (IQR 3.60 to 3.63), total 128.2 ms cached and 431.0 ms uncached
+512 tokens: 30/30 pairs matched, uncached/cached decode time 11.70 (IQR 11.69 to 11.70), total 187.7 ms cached and 1665.8 ms uncached
+1024 tokens: 30/30 pairs matched, uncached/cached decode time 25.79 (IQR 25.77 to 25.80), total 304.4 ms cached and 4488.9 ms uncached
+weight_bytes: 1884.6 MiB
+workspace_bytes: 337.6 MiB
+cache_bytes: 48.0 MiB
+history_bytes: 24.7 MiB

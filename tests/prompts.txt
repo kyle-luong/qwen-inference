@@ -1,0 +1,3 @@
+The lighthouse keeper wrote one line in the log each evening: wind, tide, and the number of ships that passed. After thirty years the book held no opinions, only a slow record of weather, and that was why the harbor trusted it.
+Au café près du vieux pont, Zoë commande un thé à 3 €, puis note dans son carnet : « Le fleuve monte de 12 cm. » 川の水位は静かに上がり、橋の灯りが揺れていた。🌧️
+To find the shortest path, keep a queue of places to visit. Remove the closest place, check each neighbor, and record a distance only when it improves. When the queue is empty, every recorded distance is final.

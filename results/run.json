@@ -1,0 +1,31 @@
+{
+  "code": "6cfc3112b94c20195c5132e009344bfe8bd13d19",
+  "gpu": {
+    "device": "NVIDIA A100-SXM4-40GB",
+    "cuda_driver": "13020",
+    "cuda_runtime": "12080",
+    "driver": "595.71.05"
+  },
+  "build": {
+    "type": "Release",
+    "cxx": "GNU 11.4.0",
+    "cuda": "NVIDIA 12.8.61",
+    "cuda_architectures": "native",
+    "cxx_flags": " -O3 -DNDEBUG",
+    "cuda_flags": " -O3 -DNDEBUG"
+  },
+  "tests_passed": [
+    "loader",
+    "primitives",
+    "forward",
+    "decode"
+  ],
+  "inputs": {
+    "repository": "Qwen/Qwen2.5-0.5B",
+    "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+    "tools/prepare.py": "876bc0786b3fbf8b5d4ddebd24a845b92d7897371be56db2047ea8238982d468",
+    "tests/prompts.txt": "b04704d03bd00bd9cee43fd6e10ff35b3b852321d2c8c19969b6b746736215b2",
+    "uv.lock": "6fa3b1c714ab1800a1888ea3435a27dd474d202b298d035fea764f6f74861d69"
+  },
+  "timings_sha256": "69c88b3fe1bd10a30f8e66b46a19211f223b071c84e76ebb3eeb84fe8d6b830b"
+}
